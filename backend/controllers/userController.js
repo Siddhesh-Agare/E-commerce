@@ -45,3 +45,74 @@ export const userProfile = async(req,res)=>{
         
     }
 }
+
+export const updateUserProfile = async(req,res)=>{
+    try {
+
+        const {userInput} = req.body;
+        const user = req.user;
+        console.log(user);
+        
+
+        if(!userInput){
+            return res.status(400).json({
+                status:false,
+                message:"Fields cannot be empty"
+            })
+        }
+
+        let updatedUser
+
+        
+
+        if(userInput.includes("@")){
+            updatedUser = await User.updateOne(
+                {
+                    email:user.email
+                },
+                {
+                    $set:{
+                        email:userInput
+                    }
+                },
+                {
+                    new:true
+                }
+            )
+        }else{
+            console.log("abc");
+            
+            const contactNo = Number(userInput);
+            console.log(contactNo);
+            
+            updatedUser = await User.updateOne(
+                {
+                    email:user.email
+                },
+                {
+                    $set:{
+                        contactNo
+                    }
+                },
+                {
+                    new:true
+                }
+            )
+        }
+
+        res.status(200).json({
+            status:true,
+            message:"User updated successfully",
+            updatedUser
+        })
+
+        
+    } catch (error) {
+        console.log(error.message);
+        res.status(500).json({
+            status:false,
+            message:"Something went wrong"
+        })
+        
+    }
+}
