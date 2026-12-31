@@ -2,8 +2,9 @@ import express from 'express'
 import dotenv from 'dotenv'
 import connectDB from './config/db.js';
 import adminRouter from './routes/adminRoutes.js';
-import userRouter from './routes/userRoutes.js';
+import authRouter from './routes/authRoutes.js';
 import { auth } from './middlewares/auth.js';
+import userRouter from './routes/userRoutes.js';
 
 dotenv.config();
 
@@ -13,6 +14,7 @@ const app = express();
 app.use(express.json())
 
 app.use('/api/admin',adminRouter)
+app.use('/api/auth',authRouter)
 app.use('/api/user',userRouter)
 
 app.get("/api/health", (req,res)=>{
